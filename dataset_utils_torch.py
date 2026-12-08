@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 
 from dataset_utils.utils import get_partition
+from dataset_utils.paths import get_data_root, partition_file, resolve_gtsrb_train_dir
 
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
@@ -148,7 +149,7 @@ class ManageDatasets():
     def load_EMNIST(self, n_clients, filename_train, filename_test, non_iid=False, batch_size=32):
 
         try:
-            dir_path = "dataset_utils/data/EMNIST/raw_data/"
+            dir_path = str(get_data_root() / "EMNIST" / "raw_data") + "/"
             if not os.path.exists(dir_path):
                 os.makedirs(dir_path)
 
@@ -238,7 +239,7 @@ class ManageDatasets():
             #     [transforms.ToTensor(), transforms.Normalize((0.4914, 0.4822, 0.4465), (0.2470, 0.2435, 0.2616))])
             # transform_train = transform
             # transform_test = transform
-            dir_path = "dataset_utils/data/CIFAR10/raw_data/"
+            dir_path = str(get_data_root() / "CIFAR10" / "raw_data") + "/"
             training_dataset = datasets.CIFAR10(root=dir_path, train=True, download=False,
                                                 transform=transform_train)  # Data augmentation is only done on training images
             validation_dataset = datasets.CIFAR10(root=dir_path, train=False, download=False, transform=transform_train)
@@ -287,7 +288,7 @@ class ManageDatasets():
 
         try:
 
-            dir_path = "dataset_utils/data/Tiny-ImageNet/raw_data/"
+            dir_path = str(get_data_root() / "Tiny-ImageNet" / "raw_data") + "/"
 
             with open(filename_train, 'rb') as handle:
                 idx_train = pickle.load(handle)
@@ -425,7 +426,7 @@ class ManageDatasets():
 
         try:
 
-            dir_path = "dataset_utils/data/State Farm/raw_data/"
+            dir_path = str(get_data_root() / "State Farm" / "raw_data" / "imgs") + "/"
 
             if not os.path.exists(dir_path):
                 os.makedirs(dir_path)
@@ -506,7 +507,7 @@ class ManageDatasets():
             # The scaler objects will be stored in this dictionary so that our output test data from the model can be re-scaled during evaluation
 
 
-            data_dir = "/home/claudio/Documentos/pycharm_projects/FL-H.IAAC/dataset_utils/data/Gowalla/raw data/"
+            data_dir = str(get_data_root() / "Gowalla" / "raw data") + "/"
 
             SAMPLE = data_dir + 'gowalla_7_categories_sequences.csv'
             TRAIN = data_dir + 'X_train.csv'
@@ -595,7 +596,7 @@ class ManageDatasets():
             # The scaler objects will be stored in this dictionary so that our output test data from the model can be re-scaled during evaluation
 
 
-            data_dir = "dataset_utils/data/career/raw_data/career-con-2019/"
+            data_dir = str(get_data_root() / "career" / "raw_data" / "career-con-2019") + "/"
 
             SAMPLE = data_dir + 'sample_submission.csv'
             TRAIN = data_dir + 'X_train.csv'
@@ -678,176 +679,78 @@ class ManageDatasets():
             print('Error on line {}'.format(sys.exc_info()[-1].tb_lineno), type(e).__name__, e)
 
     def load_gtsrb(self, n_clients, filename_train, filename_test, non_iid=False, batch_size=32):
+        """Load the canonical GTSRB ImageFolder and apply this client's indices.
 
+        The partition indices refer to one copy of the complete training folder.
+        The old implementation duplicated samples three times and attempted to
+        read a validation dataset that the loader did not return.
+        """
         try:
+            train_dir = resolve_gtsrb_train_dir(download=True)
 
-            dir_path = "dataset_utils/data/GTSRB/raw_data/"
+            normalize = transforms.Normalize(
+                mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]
+            )
+            # CNN_1 uses two valid 5x5 convolutions and two 2x2 pools;
+            # its classifier expects 64 * 5 * 5 = 1600 features, which means
+            # the network input must be 32x32. Keep train and evaluation data
+            # at the same size so the forward pass matches the model weights.
+            train_transform = transforms.Compose([
+                transforms.RandomHorizontalFlip(),
+                transforms.RandomResizedCrop(32),
+                transforms.ColorJitter(brightness=0.5, contrast=0.5, saturation=0.5, hue=0.5),
+                transforms.RandomRotation(degrees=60, expand=False),
+                transforms.ToTensor(), normalize,
+            ])
+            eval_transform = transforms.Compose([
+                transforms.Resize((32, 32)), transforms.ToTensor(), normalize,
+            ])
 
-            if not os.path.exists(dir_path):
-                os.makedirs(dir_path)
+            train_dataset = datasets.ImageFolder(str(train_dir), transform=train_transform)
+            eval_dataset = datasets.ImageFolder(str(train_dir), transform=eval_transform)
 
-                # Setup directory for train/test data
-            config_path = dir_path + "config.json"
-            train_path = dir_path + "train/"
-            test_path = dir_path + "test/"
+            if non_iid:
+                for filename in (filename_train, filename_test):
+                    if not os.path.isfile(filename):
+                        raise FileNotFoundError(
+                            f"Partição ausente: {filename}. Gere-a com generate_non_iid_dataset.py."
+                        )
+                with open(filename_train, "rb") as handle:
+                    idx_train = [int(i) for i in pickle.load(handle)]
+                with open(filename_test, "rb") as handle:
+                    idx_test = [int(i) for i in pickle.load(handle)]
+            else:
+                idx_train = list(range(len(train_dataset)))
+                idx_test = []
 
-            # transform_train = transforms.Compose(
-            #     [transforms.Resize((32, 32)),  # resises the image so it can be perfect for our model.
-            #      transforms.RandomHorizontalFlip(),  # FLips the image w.r.t horizontal axis
-            #      transforms.RandomRotation(10),  # Rotates the image to a specified angel
-            #      transforms.RandomAffine(0, shear=10, scale=(0.8, 1.2)),
-            #      # Performs actions like zooms, change shear angles.
-            #      transforms.ColorJitter(brightness=0.2, contrast=0.2, saturation=0.2),  # Set the color params
-            #      transforms.ToTensor(),  # comvert the image to tensor so that it can work with torch
-            #      transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))  # Normalize all the images
-            #      ])
-            #
-            # transform_test = transforms.Compose([transforms.Resize((32, 32)),
-            #                                      transforms.ToTensor(),
-            #                                      transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))
-            #                                      ])
-            #
-            # training_dataset = datasets.GTSRB(root=dir_path, split='train', download=True,
-            #                                     transform=transform_train)  # Data augmentation is only done on training images
-            # validation_dataset = datasets.GTSRB(root=dir_path, split='test', download=True, transform=transform_train)
-            #
-            # if non_iid:
-            #     with open(filename_train, 'rb') as handle:
-            #         idx_train = pickle.load(handle)
-            #
-            #     with open(filename_test, 'rb') as handle:
-            #         idx_test = pickle.load(handle)
-            #
-            #     x = []
-            #     y = []
-            #     samples = []
-            #     for i in range(len(training_dataset._samples)):
-            #         sample = training_dataset[i]
-            #         samples.append(sample)
-            #         a, b = sample
-            #         x.append(a)
-            #         y.append(b)
-            #
-            #     for i in range(len(validation_dataset._samples)):
-            #         sample = training_dataset[i]
-            #         samples.append(sample)
-            #         a, b = sample
-            #         x.append(a)
-            #         y.append(b)
-            #
-            #     # x = training_dataset.data
-            #     # x = np.concatenate((x, validation_dataset.data))
-            #     # y = training_dataset.targets
-            #     # y = np.concatenate((y, validation_dataset.targets))
-            #     x = np.array(x)
-            #     y = np.array(y)
-            #     samples = np.array(samples)
-            #     # x_train = x[idx_train]
-            #     # x_test = x[idx_test]
-            #     # y_train = y[idx_train]
-            #     # y_test = y[idx_test]
-            #     samples_train = samples[idx_train]
-            #     samples_test = samples[idx_test]
-            #
-            #     training_dataset._samples = samples_train
-            #     validation_dataset._samples = samples_test
-            #
-            # training_loader = torch.utils.data.DataLoader(training_dataset, batch_size=batch_size,
-            #                                               shuffle=True)  # Batch size of 100 i.e to work with 100 images at a time
-            #
-            # validation_loader = torch.utils.data.DataLoader(validation_dataset, batch_size=batch_size, shuffle=False)
-            #
-            # return training_loader, validation_loader, training_dataset, validation_dataset
+            if any(i < 0 or i >= len(train_dataset) for i in idx_train + idx_test):
+                raise IndexError(
+                    f"Índice de partição fora do intervalo: dataset possui {len(train_dataset)} imagens."
+                )
 
-
-            # antigo
-
-            training_dataset, validation_dataset = self.load_data_gtsrb(dir_path)
-            # validation_dataset = copy.deepcopy(training_dataset)
-
-            np.random.seed(self.cid)
-
-            dataset_image = []
-            dataset_samples = []
-            dataset_label = []
-            dataset_samples.extend(training_dataset.samples)
-            dataset_samples.extend(training_dataset.samples)
-            dataset_samples.extend(training_dataset.samples)
-            dataset_image.extend(training_dataset.imgs)
-            dataset_image.extend(training_dataset.imgs)
-            dataset_image.extend(training_dataset.imgs)
-            dataset_label.extend(training_dataset.targets)
-            dataset_label.extend(training_dataset.targets)
-            dataset_label.extend(training_dataset.targets)
-            dataset_image = np.array(dataset_image)
-            dataset_label = np.array(dataset_label)
-
-            with open(filename_train, 'rb') as handle:
-                idx_train = pickle.load(handle)
-
-            with open(filename_test, 'rb') as handle:
-                idx_test = pickle.load(handle)
-
-            print("indices: ", idx_train[:3])
-            # print("x: ", trainset.imgs)
-            # exit()
-            print("tipo: ", type(training_dataset.imgs), type(training_dataset.targets), type(training_dataset.samples))
-            print("x: ", training_dataset.samples[:5])
-            imgs = training_dataset.imgs
-            x_train = []
-            x_test = []
-            y_train = []
-            y_test = []
-            for i in range(1):
-                x_train += training_dataset.samples
-                x_test += validation_dataset.samples
-                y_train += training_dataset.targets
-                y_test += validation_dataset.targets
-            # x_train = np.array(training_dataset.samples + training_dataset.samples + training_dataset.samples)
-            # x_test = np.array(validation_dataset.samples + validation_dataset.samples + validation_dataset.samples)
-            # # x = np.concatenate((x, validation_dataset.samples))
-            # # imgs = np.concatenate((imgs, validation_dataset.imgs))
-            # y_train = np.array(training_dataset.targets + training_dataset.targets + training_dataset.targets)
-            #
-            # # print("Desc: ", pd.Series(y_train).astype(str).value_counts())
-            # # exit()
-            # y_test = np.array(validation_dataset.targets + validation_dataset.targets + validation_dataset.targets)
-            # y = np.concatenate((y, validation_dataset.targets))
-            x_train = np.array(x_train)
-            y_train = np.array(y_train)
-            x_test = np.array(x_test)
-            y_test = np.array(y_test)
-            x_train = x_train[idx_train]
-            # imgs_train = imgs[idx_train]
-            y_train = y_train[idx_train]
-            # imgs_test = imgs[idx_train]
-            x_test = x_test[idx_test]
-
-            y_test = y_test[idx_test]
-
-            training_dataset.samples = list(x_train)
-            training_dataset.targets = list(y_train)
-            # training_dataset.imgs = list(imgs_train)
-            validation_dataset.samples = list(x_test)
-            validation_dataset.targets = list(y_test)
-            # validation_dataset.imgs = list(imgs_test)
+            train_subset = IndexedSubset(train_dataset, idx_train)
+            test_subset = IndexedSubset(eval_dataset, idx_test)
+            # Client-side personalization/shift code accesses ImageFolder.samples.
+            train_subset.samples = [train_dataset.samples[i] for i in idx_train]
+            test_subset.samples = [eval_dataset.samples[i] for i in idx_test]
 
             def seed_worker(worker_id):
-                np.random.seed(self.cid)
-                random.seed(self.cid)
+                worker_seed = self.cid + worker_id
+                np.random.seed(worker_seed)
+                random.seed(worker_seed)
 
-            g = torch.Generator()
-            g.manual_seed(self.cid)
+            generator = torch.Generator()
+            generator.manual_seed(int(self.cid))
+            train_loader = DataLoader(
+                train_subset, batch_size=batch_size, shuffle=len(train_subset) > 0,
+                worker_init_fn=seed_worker, generator=generator
+            )
+            test_loader = DataLoader(test_subset, batch_size=batch_size, shuffle=False)
+            return train_loader, test_loader, train_subset, test_subset
 
-            trainLoader = DataLoader(training_dataset, batch_size, shuffle=True, worker_init_fn=seed_worker,
-                                     generator=g)
-            testLoader = DataLoader(dataset=validation_dataset, batch_size=32, shuffle=False)
-
-            return trainLoader, testLoader, training_dataset, validation_dataset
-
-        except Exception as e:
-            print("load gtsrb")
-            print('Error on line {}'.format(sys.exc_info()[-1].tb_lineno), type(e).__name__, e)
+        except Exception as exc:
+            print("Erro ao carregar GTSRB:", exc)
+            raise
 
     def load_wisdm(self, n_clients, filename_train, filename_test, non_iid=False, batch_size=32, alpha=0.1, dataset_name=None):
 
@@ -998,8 +901,8 @@ class ManageDatasets():
     def select_dataset(self, dataset_name, n_clients, class_per_client, alpha, non_iid, bath_size):
         try:
             print("recebeu: ", self.pattern, dataset_name, n_clients, class_per_client, alpha, non_iid)
-            filename_train = f"dataset_utils/data/{dataset_name}/{n_clients}_clients/classes_per_client_{class_per_client}/alpha_{alpha}/{self.pattern}/idx_train_{self.pattern}.pickle"
-            filename_test = f"dataset_utils/data/{dataset_name}/{n_clients}_clients/classes_per_client_{class_per_client}/alpha_{alpha}/{self.pattern}/idx_test_{self.pattern}.pickle"
+            filename_train = str(partition_file(dataset_name, n_clients, class_per_client, alpha, self.pattern, "train"))
+            filename_test = str(partition_file(dataset_name, n_clients, class_per_client, alpha, self.pattern, "test"))
 
             if dataset_name == 'MNIST':
                 return self.load_MNIST(n_clients=n_clients, filename_train=filename_train, filename_test=filename_test, non_iid=non_iid)
@@ -1040,6 +943,7 @@ class ManageDatasets():
         except Exception as e:
             print("select_dataset")
             print('Error on line {}'.format(sys.exc_info()[-1].tb_lineno), type(e).__name__, e)
+            raise
 
     def normalize_data(self, x_train, x_test):
         x_train = Normalizer().fit_transform(np.array(x_train))

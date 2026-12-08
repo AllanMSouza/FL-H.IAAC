@@ -1,0 +1,64 @@
+COMANDOS PARA GERAR PARTICIONAMENTOS NÃO IID
+20 clientes | Dirichlet | 80% treino | 20% teste
+Datasets: EMNIST Balanced (47 classes), CIFAR10 (10 classes), GTSRB (43 classes)
+Valores de alpha: 0.1 e 1.0
+
+python3 generate_non_iid_dataset.py \
+    --dataset='EMNIST' \
+    --clients=20 \
+    --num_classes=47 \
+    --partition='dir' \
+    --class_per_client=2 \
+    --train_perc=0.8 \
+    --alpha=0.1 \
+    --niid=True
+
+python3 generate_non_iid_dataset.py \
+    --dataset='EMNIST' \
+    --clients=20 \
+    --num_classes=47 \
+    --partition='dir' \
+    --class_per_client=2 \
+    --train_perc=0.8 \
+    --alpha=1.0 \
+    --niid=True
+
+python3 generate_non_iid_dataset.py \
+    --dataset='CIFAR10' \
+    --clients=20 \
+    --num_classes=10 \
+    --partition='dir' \
+    --class_per_client=2 \
+    --train_perc=0.8 \
+    --alpha=0.1 \
+    --niid=True
+
+python3 generate_non_iid_dataset.py \
+    --dataset='CIFAR10' \
+    --clients=20 \
+    --num_classes=10 \
+    --partition='dir' \
+    --class_per_client=2 \
+    --train_perc=0.8 \
+    --alpha=1.0 \
+    --niid=True
+
+python3 generate_non_iid_dataset.py \
+    --dataset='GTSRB' \
+    --clients=20 \
+    --num_classes=43 \
+    --partition='dir' \
+    --class_per_client=2 \
+    --train_perc=0.8 \
+    --alpha=0.1 \
+    --niid=True
+
+python3 generate_non_iid_dataset.py \
+    --dataset='GTSRB' \
+    --clients=20 \
+    --num_classes=43 \
+    --partition='dir' \
+    --class_per_client=2 \
+    --train_perc=0.8 \
+    --alpha=1.0 \
+    --niid=True

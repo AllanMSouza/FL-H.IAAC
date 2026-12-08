@@ -1,0 +1,284 @@
+# 42 comandos de treinamento - FL-H.IAAC
+# 100 rodadas | 20 clientes | 30% dos clientes por rodada
+# PyTorch | CNN_3 | Non-IID | 1 epoca local
+# Cada comando deve ser executado a partir da raiz do projeto.
+# Os nomes das estrategias seguem exatamente o codigo do projeto.
+
+# Dataset: EMNIST | alpha: 0.1
+# FedAvg
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedAVG' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='no' --classes=47 --use_gradient=True --dynamic_data='no'
+
+# FedAvg+FP
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='dls_compredict' --classes=47 --use_gradient=True --dynamic_data='no'
+
+# FedYogi
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedYogi' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='no' --classes=47 --use_gradient=True --dynamic_data='no'
+
+# FedYogi+FP
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedYogi_with_FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='dls_compredict' --classes=47 --use_gradient=True --dynamic_data='no'
+
+# FedKD
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedKD' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='no' --classes=47 --use_gradient=False --dynamic_data='no'
+
+# FedKD+FP
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedKD_with_FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='dls_compredict' --classes=47 --use_gradient=False --dynamic_data='no'
+
+# FedPer
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedPer' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='no' --classes=47 --use_gradient=False --dynamic_data='no'
+
+
+# Dataset: EMNIST | alpha: 1.0
+# FedAvg
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedAVG' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='no' --classes=47 --use_gradient=True --dynamic_data='no'
+
+# FedAvg+FP
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='dls_compredict' --classes=47 --use_gradient=True --dynamic_data='no'
+
+# FedYogi
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedYogi' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='no' --classes=47 --use_gradient=True --dynamic_data='no'
+
+# FedYogi+FP
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedYogi_with_FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='dls_compredict' --classes=47 --use_gradient=True --dynamic_data='no'
+
+# FedKD
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedKD' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='no' --classes=47 --use_gradient=False --dynamic_data='no'
+
+# FedKD+FP
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedKD_with_FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='dls_compredict' --classes=47 --use_gradient=False --dynamic_data='no'
+
+# FedPer
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedPer' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='no' --classes=47 --use_gradient=False --dynamic_data='no'
+
+
+# Dataset: CIFAR10 | alpha: 0.1
+# FedAvg
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedAVG' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='no' --classes=10 --use_gradient=True --dynamic_data='no'
+
+# FedAvg+FP
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='dls_compredict' --classes=10 --use_gradient=True --dynamic_data='no'
+
+# FedYogi
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedYogi' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='no' --classes=10 --use_gradient=True --dynamic_data='no'
+
+# FedYogi+FP
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedYogi_with_FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='dls_compredict' --classes=10 --use_gradient=True --dynamic_data='no'
+
+# FedKD
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedKD' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='no' --classes=10 --use_gradient=False --dynamic_data='no'
+
+# FedKD+FP
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedKD_with_FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='dls_compredict' --classes=10 --use_gradient=False --dynamic_data='no'
+
+# FedPer
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedPer' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='no' --classes=10 --use_gradient=False --dynamic_data='no'
+
+
+# Dataset: CIFAR10 | alpha: 1.0
+# FedAvg
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedAVG' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='no' --classes=10 --use_gradient=True --dynamic_data='no'
+
+# FedAvg+FP
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='dls_compredict' --classes=10 --use_gradient=True --dynamic_data='no'
+
+# FedYogi
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedYogi' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='no' --classes=10 --use_gradient=True --dynamic_data='no'
+
+# FedYogi+FP
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedYogi_with_FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='dls_compredict' --classes=10 --use_gradient=True --dynamic_data='no'
+
+# FedKD
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedKD' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='no' --classes=10 --use_gradient=False --dynamic_data='no'
+
+# FedKD+FP
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedKD_with_FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='dls_compredict' --classes=10 --use_gradient=False --dynamic_data='no'
+
+# FedPer
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedPer' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='no' --classes=10 --use_gradient=False --dynamic_data='no'
+
+
+# Dataset: GTSRB | alpha: 0.1
+# FedAvg
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedAVG' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='no' --classes=43 --use_gradient=True --dynamic_data='no'
+
+# FedAvg+FP
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='dls_compredict' --classes=43 --use_gradient=True --dynamic_data='no'
+
+# FedYogi
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedYogi' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='no' --classes=43 --use_gradient=True --dynamic_data='no'
+
+# FedYogi+FP
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedYogi_with_FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='dls_compredict' --classes=43 --use_gradient=True --dynamic_data='no'
+
+# FedKD
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedKD' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='no' --classes=43 --use_gradient=False --dynamic_data='no'
+
+# FedKD+FP
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedKD_with_FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='dls_compredict' --classes=43 --use_gradient=False --dynamic_data='no'
+
+# FedPer
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedPer' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='no' --classes=43 --use_gradient=False --dynamic_data='no'
+
+# 42 comandos de treinamento - FL-H.IAAC
+# 100 rodadas | 20 clientes | 30% dos clientes por rodada
+# PyTorch | CNN_3 | Non-IID | 1 epoca local
+# Cada comando deve ser executado a partir da raiz do projeto.
+# Os nomes das estrategias seguem exatamente o codigo do projeto.
+
+# Dataset: EMNIST | alpha: 0.1
+# FedAvg
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedAVG' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='no' --classes=47 --use_gradient=True --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedAvg+FP
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='dls_compredict' --classes=47 --use_gradient=True --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedYogi
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedYogi' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='no' --classes=47 --use_gradient=True --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedYogi+FP
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedYogi_with_FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='dls_compredict' --classes=47 --use_gradient=True --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedKD
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedKD' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='no' --classes=47 --use_gradient=False --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedKD+FP
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedKD_with_FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='dls_compredict' --classes=47 --use_gradient=False --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedPer
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedPer' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='no' --classes=47 --use_gradient=False --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+
+# Dataset: EMNIST | alpha: 1.0
+# FedAvg
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedAVG' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='no' --classes=47 --use_gradient=True --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedAvg+FP
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='dls_compredict' --classes=47 --use_gradient=True --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedYogi
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedYogi' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='no' --classes=47 --use_gradient=True --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedYogi+FP
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedYogi_with_FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='dls_compredict' --classes=47 --use_gradient=True --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedKD
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedKD' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='no' --classes=47 --use_gradient=False --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedKD+FP
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedKD_with_FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='dls_compredict' --classes=47 --use_gradient=False --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedPer
+python3 simulation.py --dataset='EMNIST' --model='CNN_3' --strategy='FedPer' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='no' --classes=47 --use_gradient=False --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+
+# Dataset: CIFAR10 | alpha: 0.1
+# FedAvg
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedAVG' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='no' --classes=10 --use_gradient=True --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedAvg+FP
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='dls_compredict' --classes=10 --use_gradient=True --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedYogi
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedYogi' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='no' --classes=10 --use_gradient=True --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedYogi+FP
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedYogi_with_FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='dls_compredict' --classes=10 --use_gradient=True --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedKD
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedKD' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='no' --classes=10 --use_gradient=False --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedKD+FP
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedKD_with_FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='dls_compredict' --classes=10 --use_gradient=False --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedPer
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedPer' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='no' --classes=10 --use_gradient=False --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+
+# Dataset: CIFAR10 | alpha: 1.0
+# FedAvg
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedAVG' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='no' --classes=10 --use_gradient=True --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedAvg+FP
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='dls_compredict' --classes=10 --use_gradient=True --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedYogi
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedYogi' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='no' --classes=10 --use_gradient=True --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedYogi+FP
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedYogi_with_FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='dls_compredict' --classes=10 --use_gradient=True --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedKD
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedKD' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='no' --classes=10 --use_gradient=False --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedKD+FP
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedKD_with_FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='dls_compredict' --classes=10 --use_gradient=False --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedPer
+python3 simulation.py --dataset='CIFAR10' --model='CNN_3' --strategy='FedPer' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='no' --classes=10 --use_gradient=False --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+
+# Dataset: GTSRB | alpha: 0.1
+# FedAvg
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedAVG' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='no' --classes=43 --use_gradient=True --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedAvg+FP
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='dls_compredict' --classes=43 --use_gradient=True --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedYogi
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedYogi' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='no' --classes=43 --use_gradient=True --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedYogi+FP
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedYogi_with_FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='dls_compredict' --classes=43 --use_gradient=True --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedKD
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedKD' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='no' --classes=43 --use_gradient=False --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedKD+FP
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedKD_with_FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='dls_compredict' --classes=43 --use_gradient=False --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedPer
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedPer' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=0.1 --compression_method='no' --classes=43 --use_gradient=False --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+
+# Dataset: GTSRB | alpha: 1.0
+# FedAvg
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedAVG' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='no' --classes=43 --use_gradient=True --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedAvg+FP
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='dls_compredict' --classes=43 --use_gradient=True --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedYogi
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedYogi' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='no' --classes=43 --use_gradient=True --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedYogi+FP
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedYogi_with_FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='dls_compredict' --classes=43 --use_gradient=True --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedKD
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedKD' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='no' --classes=43 --use_gradient=False --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedKD+FP
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedKD_with_FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='dls_compredict' --classes=43 --use_gradient=False --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# FedPer
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedPer' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='no' --classes=43 --use_gradient=False --n_clusters=3 --clustering='' --cluster_round=50 --cluster_metric='weights' --metric_layer='weights' --cluster_method='kmeans' --dynamic_data='no'
+
+# Dataset: GTSRB | alpha: 1.0
+# FedAvg
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedAVG' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='no' --classes=43 --use_gradient=True --dynamic_data='no'
+
+# FedAvg+FP
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='dls_compredict' --classes=43 --use_gradient=True --dynamic_data='no'
+
+# FedYogi
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedYogi' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='no' --classes=43 --use_gradient=True --dynamic_data='no'
+
+# FedYogi+FP
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedYogi_with_FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='dls_compredict' --classes=43 --use_gradient=True --dynamic_data='no'
+
+# FedKD
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedKD' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='no' --classes=43 --use_gradient=False --dynamic_data='no'
+
+# FedKD+FP
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedKD_with_FedPredict' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='dls_compredict' --classes=43 --use_gradient=False --dynamic_data='no'
+
+# FedPer
+python3 simulation.py --dataset='GTSRB' --model='CNN_3' --strategy='FedPer' --epochs=1 --round=100 --client=20 --type='torch' --non-iid=True --aggregation_method='None' --fraction_fit=0.3 --poc=0.3 --new_clients=False --new_clients_train=False --decay=0 --comment='set' --class_per_client=2 --alpha=1.0 --compression_method='no' --classes=43 --use_gradient=False --dynamic_data='no'

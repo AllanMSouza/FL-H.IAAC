@@ -3,6 +3,7 @@ import pickle
 import warnings
 
 from dataset_utils.select_dataset import ManageDatasets
+from dataset_utils.paths import get_data_root, partition_file, partition_dir
 from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -235,7 +236,8 @@ def save_dataloaders(dataset_name="CIFAR10", num_clients=10, num_classes=10, nii
     x_order = df.sort_values(by='count')['label'].tolist()
     # df = pd.DataFrame({'label': df.index.tolist(), 'count': df.tolist()})
     print("ordem: ", x_order)
-    bar_plot(df=df, base_dir='', file_name="""{}_label_counts_original""".format(dataset_name), title='', x_column='label', y_column='count', x_order=x_order)
+    analysis_dir = str(get_data_root() / dataset_name / "partition_analysis") + "/"
+    bar_plot(df=df, base_dir=analysis_dir, file_name="""{}_label_counts_original""".format(dataset_name), title='', x_column='label', y_column='count', x_order=x_order)
     # print(df)
     # exit()
     if dataset_name == 'GTSRB':
@@ -268,11 +270,10 @@ def save_dataloaders(dataset_name="CIFAR10", num_clients=10, num_classes=10, nii
         print("Suporte: ", pd.Series(target[index_train]).astype(str).value_counts(), "max: ", np.array(index_train).max())
         count += len(index_train) + len(index_test)
 
-        filename_train = """data/{}/{}_clients/classes_per_client_{}/alpha_{}/{}/idx_train_{}.pickle""".format(dataset_name, num_clients, class_per_client, alpha, client_id, client_id)
-        filename_test = """data/{}/{}_clients/classes_per_client_{}/alpha_{}/{}/idx_test_{}.pickle""".format(dataset_name, num_clients, class_per_client, alpha, client_id, client_id)
-        print("escrever: ", filename_train)
-        os.makedirs(os.path.dirname(filename_train), exist_ok=True)
-        os.makedirs(os.path.dirname(filename_test), exist_ok=True)
+        filename_train = partition_file(dataset_name, num_clients, class_per_client, alpha, client_id, "train")
+        filename_test = partition_file(dataset_name, num_clients, class_per_client, alpha, client_id, "test")
+        print("Salvando partições em:", filename_train.parent)
+        filename_train.parent.mkdir(parents=True, exist_ok=True)
 
         with open(filename_train, 'wb') as handle:
             pickle.dump(index_train, handle, protocol=pickle.HIGHEST_PROTOCOL)
@@ -280,13 +281,26 @@ def save_dataloaders(dataset_name="CIFAR10", num_clients=10, num_classes=10, nii
         with open(filename_test, 'wb') as handle:
             pickle.dump(index_test, handle, protocol=pickle.HIGHEST_PROTOCOL)
 
+    manifest = {
+        "dataset": dataset_name, "num_clients": num_clients, "num_classes": num_classes,
+        "partition": partition, "class_per_client": class_per_client,
+        "alpha": alpha, "train_fraction": train_size, "non_iid": bool(niid),
+        "balance": bool(balance), "client_ids": list(range(num_clients)),
+    }
+    manifest_path = get_data_root() / dataset_name / f"{num_clients}_clients" / f"classes_per_client_{class_per_client}" / f"alpha_{alpha}" / "partition_manifest.json"
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(manifest_path, "w", encoding="utf-8") as f:
+        import json
+        json.dump(manifest, f, indent=2, ensure_ascii=False)
+    print(f"Manifesto das partições salvo em: {manifest_path}")
+
     print("Media de classes: ", pd.Series(np.array(classes_list)/num_classes).describe())
     df = pd.DataFrame({'label': final_target}).value_counts().reset_index()
     df['count'] = df[0].to_numpy()
     df = df[['label', 'count']]
     x_order = df.sort_values(by='count')['label'].tolist()
     # df = pd.DataFrame({'label': df.index.tolist(), 'count': df.tolist()})
-    bar_plot(df=df, base_dir='', file_name="""{}_label_counts_final""".format(dataset_name), title='',
+    bar_plot(df=df, base_dir=analysis_dir, file_name="""{}_label_counts_final""".format(dataset_name), title='',
              x_column='label', y_column='count', x_order=x_order)
 
     print("total: ", count)
@@ -341,22 +355,13 @@ def save_dataloaders_widsm(dataset_name="WISDM-WATCH", num_clients=10, num_class
         print("Suporte: \n", pd.Series(target_train).astype(str).value_counts())
 
 
-        filename_train = """dataset_utils/data/{}/{}_clients/classes_per_client_{}/alpha_{}/{}/idx_train_{}.csv""".format(dataset_name,
-                                                                                                               num_clients,
-                                                                                                               class_per_client,
-                                                                                                               alpha,
-                                                                                                               client_id,
-                                                                                                               client_id)
-        filename_test = """dataset_utils/data/{}/{}_clients/classes_per_client_{}/alpha_{}/{}/idx_test_{}.csv""".format(dataset_name,
-                                                                                                             num_clients,
-                                                                                                             class_per_client,
-                                                                                                             alpha,
-                                                                                                             client_id,
-                                                                                                             client_id)
+        client_partition_dir = (get_data_root() / dataset_name / f"{num_clients}_clients" /
+                                f"classes_per_client_{class_per_client}" / f"alpha_{alpha}" / str(client_id))
+        client_partition_dir.mkdir(parents=True, exist_ok=True)
+        filename_train = client_partition_dir / f"idx_train_{client_id}.csv"
+        filename_test = client_partition_dir / f"idx_test_{client_id}.csv"
 
         print("escrever: ", filename_train)
-        os.makedirs(os.path.dirname(filename_train), exist_ok=True)
-        os.makedirs(os.path.dirname(filename_test), exist_ok=True)
 
         # with open(filename_train, 'wb') as handle:
         #     pickle.dump(index_train, handle, protocol=pickle.HIGHEST_PROTOCOL)
@@ -420,22 +425,13 @@ def save_dataloaders_cologne(dataset_name="Cologne", num_clients=10, num_classes
         print("Suporte: \n", pd.Series(target_train).astype(str).value_counts())
 
 
-        filename_train = """dataset_utils/data/{}/{}_clients/classes_per_client_{}/alpha_{}/{}/idx_train_{}.csv""".format(dataset_name,
-                                                                                                               num_clients,
-                                                                                                               class_per_client,
-                                                                                                               alpha,
-                                                                                                               client_id,
-                                                                                                               client_id)
-        filename_test = """dataset_utils/data/{}/{}_clients/classes_per_client_{}/alpha_{}/{}/idx_test_{}.csv""".format(dataset_name,
-                                                                                                             num_clients,
-                                                                                                             class_per_client,
-                                                                                                             alpha,
-                                                                                                             client_id,
-                                                                                                             client_id)
+        client_partition_dir = (get_data_root() / dataset_name / f"{num_clients}_clients" /
+                                f"classes_per_client_{class_per_client}" / f"alpha_{alpha}" / str(client_id))
+        client_partition_dir.mkdir(parents=True, exist_ok=True)
+        filename_train = client_partition_dir / f"idx_train_{client_id}.csv"
+        filename_test = client_partition_dir / f"idx_test_{client_id}.csv"
 
         print("escrever: ", filename_train)
-        os.makedirs(os.path.dirname(filename_train), exist_ok=True)
-        os.makedirs(os.path.dirname(filename_test), exist_ok=True)
 
         # with open(filename_train, 'wb') as handle:
         #     pickle.dump(index_train, handle, protocol=pickle.HIGHEST_PROTOCOL)

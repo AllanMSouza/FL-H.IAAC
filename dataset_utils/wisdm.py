@@ -1,4 +1,5 @@
 import os.path
+from dataset_utils.paths import get_data_root
 from typing import Mapping
 
 import numpy as np
@@ -146,7 +147,8 @@ def get_processed_dataframe(reprocess=False, modality='watch'):
     Returns:
         pandas.DataFrame: The processed DataFrame.
     """
-    dir_path = "dataset_utils/data/WISDM/"
+    dir_path = str(get_data_root() / "WISDM") + "/"
+    os.makedirs(dir_path, exist_ok=True)
     if os.path.exists(dir_path + f'processed_{modality}.csv') and not reprocess:
         return pd.read_csv(dir_path + f'processed_{modality}.csv', index_col=0)
     act_df = pd.read_csv(dir_path + 'activity_key_filtered.txt', index_col=0)
@@ -233,7 +235,7 @@ def load_dataset(window=200, overlap=0.6, reprocess=True, split=0.8, modality='w
     Returns:
         dict: A dictionary containing the full dataset, train and test datasets, client mapping, and split.
     """
-    dir_path = "/dataset_utils/data/WISDM/"
+    dir_path = str(get_data_root() / "WISDM") + "/"
     if os.path.exists(dir_path+f'wisdm_{modality}.dt') and not reprocess:
         return torch.load(dir_path + f'wisdm_{modality}.dt')
 

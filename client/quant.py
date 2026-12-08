@@ -1,8 +1,8 @@
 import sys
 import numpy as np
 
-from quanttree.cdm_src import CDM_QT_EWMA
-from quanttree.qtewma_src import QT_EWMA
+# from quanttree.cdm_src import CDM_QT_EWMA
+# from quanttree.qtewma_src import QT_EWMA
 
 VISUALIZE_RESULTS = False  # requires matplotlib
 
@@ -226,7 +226,8 @@ def quan(stream, labels, training_data_, training_labels_, n_classes, r):
         # --- Training and monitoring
 
         # CDM (w/ QT-EWMA)
-        cdm = CDM_QT_EWMA(nqtree=training_points_per_class, ARL_0=ARL_0, lam=lam, K=K)
+        # cdm = CDM_QT_EWMA(nqtree=training_points_per_class, ARL_0=ARL_0, lam=lam, K=K)
+        cdm = 0
         # Training (separately trains two QT-EWMA on the individual classes)
 
         cdm.train(train_points=training_data, train_labels=training_labels)

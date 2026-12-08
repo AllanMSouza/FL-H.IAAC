@@ -12,6 +12,7 @@ import torchvision.datasets as datasets
 from PIL import Image
 from torch.utils import data
 import dataset_utils.wisdm
+from dataset_utils.paths import get_data_root, raw_data_dir, resolve_gtsrb_train_dir
 
 def load_data_eminist(data_path):
     """Load Emnist (training and val set)."""
@@ -107,10 +108,9 @@ def load_data_statefarm(data_path):
     return trainset, None
 
 def load_data_gtsrb(data_path):
-    """Load ImageNet (training and val set)."""
+    """Load GTSRB training images from the canonical extracted directory."""
 
-    # Load ImageNet and normalize
-    traindir = os.path.join(data_path, "train")
+    traindir = str(resolve_gtsrb_train_dir(download=True))
 
     trainset = datasets.ImageFolder(
         traindir,
@@ -289,7 +289,7 @@ class ManageDatasets():
 
     def load_CIFAR10(self):
 
-        dir_path = "data/CIFAR10/"
+        dir_path = str(get_data_root() / "CIFAR10") + "/"
 
         if not os.path.exists(dir_path):
             os.makedirs(dir_path)
@@ -341,7 +341,7 @@ class ManageDatasets():
 
     def load_tiny_imagenet(self):
 
-        dir_path = "data/Tiny-ImageNet/raw_data/"
+        dir_path = str(raw_data_dir("Tiny-ImageNet")) + "/"
 
         if not os.path.exists(dir_path):
             os.makedirs(dir_path)
@@ -396,7 +396,7 @@ class ManageDatasets():
 
     def load_statefarm(self):
 
-        dir_path = "data/state-farm-distracted-driver-detection/imgs/"
+        dir_path = str(get_data_root() / "State Farm" / "raw_data" / "imgs") + "/"
 
         if not os.path.exists(dir_path):
             os.makedirs(dir_path)
@@ -449,7 +449,7 @@ class ManageDatasets():
 
     def load_gtsrb(self):
 
-        dir_path = "data/GTSRB/raw_data/"
+        dir_path = str(raw_data_dir("GTSRB")) + "/"
 
         if not os.path.exists(dir_path):
             os.makedirs(dir_path)
@@ -516,7 +516,7 @@ class ManageDatasets():
 
     def load_emnist(self):
 
-        dir_path = "data/EMNIST/"
+        dir_path = str(get_data_root() / "EMNIST") + "/"
 
         if not os.path.exists(dir_path):
             os.makedirs(dir_path)
@@ -534,6 +534,11 @@ class ManageDatasets():
         # Get EMNIST data
         transform = transforms.Compose([transforms.ToTensor(), transforms.Normalize([0.5], [0.5])])
 
+        # Older installed torchvision releases point to a retired NIST URL
+        # that returns an HTML page instead of the EMNIST archive.
+        torchvision.datasets.EMNIST.url = (
+            "https://biometrics.nist.gov/cs_links/EMNIST/gzip.zip"
+        )
         trainset = torchvision.datasets.EMNIST(
             root=dir_path + "raw_data", train=True, download=True, transform=transform, split='balanced')
         testset = torchvision.datasets.EMNIST(
@@ -596,6 +601,11 @@ class ManageDatasets():
         # Get MNIST data
         transform = transforms.Compose([transforms.ToTensor(), transforms.Normalize([0.5], [0.5])])
 
+        # Older installed torchvision releases point to a retired NIST URL
+        # that returns an HTML page instead of the EMNIST archive.
+        torchvision.datasets.EMNIST.url = (
+            "https://biometrics.nist.gov/cs_links/EMNIST/gzip.zip"
+        )
         trainset = torchvision.datasets.EMNIST(
             root=dir_path + "raw_data", train=True, download=True, transform=transform, split='balanced')
         testset = torchvision.datasets.EMNIST(
